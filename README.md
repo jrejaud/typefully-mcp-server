@@ -89,22 +89,9 @@ Add this server to your Claude Desktop configuration file:
 **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 
-#### Option 1: Using Wrapper Script (Recommended for Local Development):
+#### Option 1: Using Absolute Node Path (Recommended for Local Development):
 
-```json
-{
-  "mcpServers": {
-    "typefully": {
-      "command": "/Users/pascal/work/private/claude-typefully-mcp/run-server.sh",
-      "env": {
-        "TYPEFULLY_API_KEY": "your_api_key_here"
-      }
-    }
-  }
-}
-```
-
-#### Option 2: Using Absolute Node Path:
+**Important**: If you get a "spawn node ENOENT" error, Claude Desktop can't find the `node` command. Use the absolute path to node instead:
 
 First, find your node path: `which node`
 
@@ -113,7 +100,7 @@ First, find your node path: `which node`
   "mcpServers": {
     "typefully": {
       "command": "/opt/homebrew/opt/nvm/versions/node/v22.16.0/bin/node",
-      "args": ["/Users/pascal/work/private/claude-typefully-mcp/dist/index.js"],
+      "args": ["/path/to/your/project/dist/index.js"],
       "env": {
         "TYPEFULLY_API_KEY": "your_api_key_here"
       }
@@ -122,7 +109,7 @@ First, find your node path: `which node`
 }
 ```
 
-#### Option 3: Using NPX (After Publishing to NPM):
+#### Option 2: Using NPX (After Publishing to NPM):
 
 ```json
 {
@@ -229,6 +216,32 @@ The server includes comprehensive error handling for:
 - Network failures
 - Malformed requests
 - API rate limiting
+
+## Common Issues
+
+### "spawn node ENOENT" Error in Claude Desktop
+
+This error occurs when Claude Desktop can't find the `node` command because GUI applications don't inherit the same PATH as your terminal.
+
+**Solution**: Use the absolute path to node in your Claude Desktop configuration:
+
+1. Find your node path: `which node`
+2. Use the full path in your config instead of just "node"
+
+Example:
+```json
+{
+  "mcpServers": {
+    "typefully": {
+      "command": "/opt/homebrew/opt/nvm/versions/node/v22.16.0/bin/node",
+      "args": ["/path/to/dist/index.js"],
+      "env": {
+        "TYPEFULLY_API_KEY": "your_api_key_here"
+      }
+    }
+  }
+}
+```
 
 ## Contributing
 
