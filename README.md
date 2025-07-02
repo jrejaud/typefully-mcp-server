@@ -89,9 +89,25 @@ Add this server to your Claude Desktop configuration file:
 **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 
-#### Option 1: Using Absolute Node Path (Recommended for Local Development):
+#### Option 1: Using NPX (Recommended):
 
-**Important**: If you get a "spawn node ENOENT" error, Claude Desktop can't find the `node` command. Use the absolute path to node instead:
+```json
+{
+  "mcpServers": {
+    "typefully": {
+      "command": "npx",
+      "args": ["typefully-mcp-server"],
+      "env": {
+        "TYPEFULLY_API_KEY": "your_api_key_here"
+      }
+    }
+  }
+}
+```
+
+#### Option 2: Using Absolute Node Path (For Local Development):
+
+**Note**: If you get a "spawn node ENOENT" error, Claude Desktop can't find the `node` command. Use the absolute path to node instead:
 
 First, find your node path: `which node`
 
@@ -101,22 +117,6 @@ First, find your node path: `which node`
     "typefully": {
       "command": "/opt/homebrew/opt/nvm/versions/node/v22.16.0/bin/node",
       "args": ["/path/to/your/project/dist/index.js"],
-      "env": {
-        "TYPEFULLY_API_KEY": "your_api_key_here"
-      }
-    }
-  }
-}
-```
-
-#### Option 2: Using NPX (After Publishing to NPM):
-
-```json
-{
-  "mcpServers": {
-    "typefully": {
-      "command": "npx",
-      "args": ["typefully-mcp-server"],
       "env": {
         "TYPEFULLY_API_KEY": "your_api_key_here"
       }
@@ -245,12 +245,11 @@ Example:
 
 ## Publishing to NPM
 
-To publish this package so users can run `npx typefully-mcp-server`:
+✅ **This package is published!** Users can now run `npx typefully-mcp-server`.
 
-1. **Update package.json** with your details (author, repository URLs)
-2. **Check name availability**: `npm view typefully-mcp-server`
-3. **Login to NPM**: `npm login`
-4. **Build and publish**: `npm run build && npm publish`
+To update the published package:
+1. **Update version**: `npm version patch` (or `minor`/`major`)
+2. **Build and publish**: `npm run build && npm publish`
 
 See [PUBLISHING.md](./PUBLISHING.md) for detailed instructions.
 
