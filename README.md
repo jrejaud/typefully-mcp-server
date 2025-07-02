@@ -243,6 +243,17 @@ Example:
 }
 ```
 
+## Publishing to NPM
+
+To publish this package so users can run `npx typefully-mcp-server`:
+
+1. **Update package.json** with your details (author, repository URLs)
+2. **Check name availability**: `npm view typefully-mcp-server`
+3. **Login to NPM**: `npm login`
+4. **Build and publish**: `npm run build && npm publish`
+
+See [PUBLISHING.md](./PUBLISHING.md) for detailed instructions.
+
 ## Contributing
 
 1. Fork the repository

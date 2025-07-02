@@ -22,16 +22,16 @@
     "test:quick": "tsx test-client.ts"
   },
   "keywords": ["mcp", "typefully", "twitter", "social-media", "model-context-protocol", "claude", "ai"],
-  "author": "",
+  "author": "Pascal <your-email@example.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yourusername/typefully-mcp-server.git"
+    "url": "git+https://github.com/pascal/typefully-mcp-server.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/typefully-mcp-server/issues"
+    "url": "https://github.com/pascal/typefully-mcp-server/issues"
   },
-  "homepage": "https://github.com/yourusername/typefully-mcp-server#readme",
+  "homepage": "https://github.com/pascal/typefully-mcp-server#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
     "axios": "^1.6.0",
