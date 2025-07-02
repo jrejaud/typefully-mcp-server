@@ -161,6 +161,8 @@ From automating routine tasks to enabling creative breakthroughs, AI tools are b
 The key is learning to collaborate with AI rather than compete against it."
 ```
 
+**Note**: After installation via NPX, you can simply tell Claude: "Create a tweet saying 'Hello from Typefully MCP!'" and it will work automatically.
+
 ### get_scheduled_drafts
 
 Retrieve your recently scheduled drafts.
@@ -229,6 +231,7 @@ This error occurs when Claude Desktop can't find the `node` command because GUI 
 2. Use the full path in your config instead of just "node"
 
 Example:
+
 ```json
 {
   "mcpServers": {
@@ -242,16 +245,6 @@ Example:
   }
 }
 ```
-
-## Publishing to NPM
-
-✅ **This package is published!** Users can now run `npx typefully-mcp-server`.
-
-To update the published package:
-1. **Update version**: `npm version patch` (or `minor`/`major`)
-2. **Build and publish**: `npm run build && npm publish`
-
-See [PUBLISHING.md](./PUBLISHING.md) for detailed instructions.
 
 ## Contributing
 
