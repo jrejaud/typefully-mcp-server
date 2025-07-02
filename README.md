@@ -96,7 +96,7 @@ Add this server to your Claude Desktop configuration file:
   "mcpServers": {
     "typefully": {
       "command": "npx",
-      "args": ["typefully-mcp-server"],
+      "args": ["-y", "typefully-mcp-server"],
       "env": {
         "TYPEFULLY_API_KEY": "your_api_key_here"
       }
